@@ -1,0 +1,42 @@
+# GradMotion 默认配置（通用模板，可提交 git）
+#
+# 使用方式：
+#   1. 复制 config.local.yaml.example 为 config.local.yaml
+#   2. 在 config.local.yaml 中填写本机路径与服务器参数
+#   3. config.local.yaml 会深度合并并覆盖本文件中的同名字段
+#
+# 也可用环境变量覆盖：GRADMOTION_REMOTE_HOST、GRADMOTION_LOCAL_PATH
+
+remote:
+  host: "YOUR_SERVER_IP"              # 训练服务器 IP 或域名
+  user: "YOUR_SSH_USER"               # SSH 登录用户名
+  port: 22
+  exp_base: "/home/YOUR_USER/experiments"   # 远程实验根目录（绝对路径）
+  project_name: "agibot_x1_train-runner"    # 上传后的项目目录名
+
+conda:
+  init_script: "/home/YOUR_USER/miniconda3/etc/profile.d/conda.sh"
+  env: "YOUR_CONDA_ENV"               # 远程 conda 环境名（preflight 会验证）
+
+ssh:
+  batch_mode: true                    # 非交互，依赖密钥免密（见 setup-ssh）
+  strict_host_key_checking: false     # 首次连新主机可改为 true，或先手动 ssh 一次
+
+transfer:
+  method: "scp"
+  post_clean_dirs:                    # scp 完成后在远程删除的目录（可按项目增减）
+    - "skills"
+
+defaults:
+  local_path: "C:\\path\\to\\agibot_x1_train-runner"   # 本地项目根目录
+  task: "x1_dh_stand"
+  run_name: "my_run"
+  headless: true
+  resume: false                       # true 时需同时设置 load_run 与 checkpoint
+  load_run: null
+  checkpoint: null
+
+server:
+  host: "127.0.0.1"                   # 预留：阶段二 API 监听地址
+  port: 8080
+  poll_interval_sec: 15               # run/watch 轮询远程日志间隔（秒）

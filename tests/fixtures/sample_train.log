@@ -1,0 +1,10 @@
+"""Sample training log for parser tests."""
+Learning iteration 140/5000
+Mean reward: 11.20
+Mean episode length: 1200.0
+Learning iteration 141/5000
+Mean reward: 11.85
+Mean episode length: 1250.0
+Learning iteration 142/5000
+Mean reward: 12.34
+Mean episode length: 1288.0
